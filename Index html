@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CH Digital Services | Premium Digital Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #111827;
+            --secondary: #1e40af;
+            --accent: #3b82f6;
+            --text: #f9fafb;
+            --neon-glow: 0 0 10px rgba(59, 130, 246, 0.7);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .digital-loader {
+            width: 120px;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .digital-bar {
+            width: 20px;
+            height: 10px;
+            background: var(--accent);
+            animation: digitalLoad 1.5s infinite ease-in-out;
+            box-shadow: var(--neon-glow);
+        }
+        
+        .digital-bar:nth-child(1) { animation-delay: 0.1s; }
+        .digital-bar:nth-child(2) { animation-delay: 0.2s; }
+        .digital-bar:nth-child(3) { animation-delay: 0.3s; }
+        .digital-bar:nth-child(4) { animation-delay: 0.4s; }
+        .digital-bar:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes digitalLoad {
+            0%, 100% { height: 10px; opacity: 0.5; }
+            50% { height: 60px; opacity: 1; }
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: rgba(17, 24, 39, 0.95);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .logo {
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .nav-link {
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #111827 0%, #1e3a8a 100%);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(90deg, rgba(30, 64, 175, 0.8) 0%, rgba(59, 130, 246, 0.6) 100%);
+        }
+        
+        .typewriter {
+            border-right: 3px solid var(--accent);
+            animation: blink 0.75s step-end infinite;
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent); }
+        }
+        
+        /* Services Cards */
+        .service-card {
+            transition: var(--transition);
+            background: rgba(30, 64, 175, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent);
+        }
+        
+        /* Work Showcase */
+        .work-item {
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        
+        .work-item:hover .work-overlay {
+            transform: translateY(0);
+        }
+        
+        .work-overlay {
+            transform: translateY(100%);
+            transition: var(--transition);
+            background: linear-gradient(to top, rgba(30, 64, 175, 0.9) 0%, rgba(30, 64, 175, 0.7) 100%);
+        }
+        
+        /* Chatbot */
+        .chatbot-toggle {
+            box-shadow: 0 0 20px var(--accent);
+            transition: var(--transition);
+        }
+        
+        .chatbot-toggle:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .chatbot-pulse {
+            animation: pulse-animation 2s infinite;
+        }
+        
+        @keyframes pulse-animation {
+            0% { transform: scale(1); opacity: 0.7; }
+            70% { transform: scale(1.4); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+        
+        /* Effects */
+        .glow {
+            text-shadow: var(--neon-glow);
+        }
+        
+        .glow-box {
+            box-shadow: var(--neon-glow);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="digital-loader">
+            <div class="digital-bar"></div>
+            <div class="digital-bar"></div>
+            <div class="digital-bar"></div>
+            <div class="digital-bar"></div>
+            <div class="digital-bar"></div>
+        </div>
+        <h2 class="text-3xl font-bold mt-6 text-blue-400">CH Digital Services</h2>
+    </div>
+    
+    <!-- Header -->
+    <header class="fixed w-full z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <span class="logo text-2xl text-blue-400">CH <span class="text-white">Digital Services</span></span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-blue-400">Home</a>
+                <a href="#services" class="nav-link text-white hover:text-blue-400">Services</a>
+                <a href="#work" class="nav-link text-white hover:text-blue-400">Work</a>
+                <a href="#about" class="nav-link text-white hover:text-blue-400">About</a>
+                <a href="#contact" class="nav-link text-white hover:text-blue-400">Contact</a>
+            </div>
+            
+            <button class="md:hidden text-blue-400 text-2xl" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden fixed inset-0 bg-black bg-opacity-90 z-40 pt-20 px-6 hidden" id="mobile-menu">
+        <div class="flex flex-col space-y-6">
+            <a href="#home" class="text-2xl text-white hover:text-blue-400">Home</a>
+            <a href="#services" class="text-2xl text-white hover:text-blue-400">Services</a>
+            <a href="#work" class="text-2xl text-white hover:text-blue-400">Work</a>
+            <a href="#about" class="text-2xl text-white hover:text-blue-400">About</a>
+            <a href="#contact" class="text-2xl text-white hover:text-blue-400">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero min-h-screen pt-20 flex items-center">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                        <span class="text-blue-400 glow">Premium Digital</span>
+                        <br>
+                        <span class="typewriter inline-block overflow-hidden whitespace-nowrap" id="typewriter"></span>
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 text-gray-300">
+                        Transforming businesses and academic success through cutting-edge digital solutions tailored to your needs.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#services" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-full transition duration-300 transform hover:scale-105 text-center">
+                            Our Services
+                        </a>
+                        <a href="#contact" class="px-8 py-3 bg-transparent hover:bg-blue-500 text-blue-400 hover:text-white font-bold rounded-full transition duration-300 border-2 border-blue-400 transform hover:scale-105 text-center">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="hero-gradient rounded-2xl overflow-hidden p-1">
+                        <img src="https://i.ibb.co/gb3bB4MG/New-Project-3-18-A4957.png" alt="Digital Solutions" class="w-full h-auto rounded-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-400">Our Digital Services</h2>
+                <div class="w-24 h-1 bg-blue-400 mx-auto mb-6"></div>
+                <p class="text-xl max-w-3xl mx-auto text-gray-300">
+                    Comprehensive digital solutions tailored to meet your specific needs and exceed expectations
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Account Recovery -->
+                <div class="service-card p-8 rounded-xl">
+                    <div class="text-blue-400 text-4xl mb-6">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Account Recovery</h3>
+                    <p class="text-gray-300 mb-6">
+                        Professional recovery of compromised social media, email, and gaming accounts with 95% success rate.
+                    </p>
+                    <ul class="space-y-2 text-gray-300 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Social media account recovery
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Email account restoration
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Gaming account retrieval
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Secure verification process
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        Get Help Now <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Video & Photo Editing -->
+                <div class="service-card p-8 rounded-xl">
+                    <div class="text-blue-400 text-4xl mb-6">
+                        <i class="fas fa-photo-video"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Video & Photo Editing</h3>
+                    <p class="text-gray-300 mb-6">
+                        Professional editing services for personal memories, business marketing, and creative projects.
+                    </p>
+                    <ul class="space-y-2 text-gray-300 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Professional photo retouching
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Video editing & post-production
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Motion graphics & animation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Color grading & correction
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        Request Editing <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- AI Development -->
+                <div class="service-card p-8 rounded-xl">
+                    <div class="text-blue-400 text-4xl mb-6">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">AI Development</h3>
+                    <p class="text-gray-300 mb-6">
+                        Custom AI solutions including chatbots, automation tools, and machine learning models for your needs.
+                    </p>
+                    <ul class="space-y-2 text-gray-300 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Custom chatbot development
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            AI-powered automation tools
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Machine learning models
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Natural language processing
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        Discuss AI Solutions <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Website Development -->
+                <div class="service-card p-8 rounded-xl">
+                    <div class="text-blue-400 text-4xl mb-6">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Website Development</h3>
+                    <p class="text-gray-300 mb-6">
+                        Responsive, high-performance websites that drive results for businesses and individuals.
+                    </p>
+                    <ul class="space-y-2 text-gray-300 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Custom website design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            E-commerce solutions
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            CMS development
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            SEO optimization
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        Get a Website <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Presentation Support -->
+                <div class="service-card p-8 rounded-xl">
+                    <div class="text-blue-400 text-4xl mb-6">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white">Presentation Support</h3>
+                    <p class="text-gray-300 mb-6">
+                        Professional assistance creating compelling presentations for students and business professionals.
+                    </p>
+                    <ul class="space-y-2 text-gray-300 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                            Academic presentations
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check-circle text-blue-400 mr2"></i> Business pitch decks </li> <li class="flex items-center"> <i class="fas fa-check-circle text-blue-400 mr-2"></i> Investor presentations </li> <li class="flex items-center"> <i class="fas fa-check-circle text-blue-400 mr-2"></i> Data visualization </li> </ul> <a href="#contact" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center"> Get Presentation Help <i class="fas fa-arrow-right ml-2"></i> </a> </div>
+                            
+            <!-- Digital Consultation -->
+            <div class="service-card p-8 rounded-xl">
+                <div class="text-blue-400 text-4xl mb-6">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-white">Digital Consultation</h3>
+                <p class="text-gray-300 mb-6">
+                    Expert guidance on all your digital needs, from strategy to implementation and troubleshooting.
+                </p>
+                <ul class="space-y-2 text-gray-300 mb-6">
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                        Digital strategy planning
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                        Technology implementation
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                        Software recommendations
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-blue-400 mr-2"></i>
+                        Troubleshooting support
+                    </li>
+                </ul>
+                <a href="#contact" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                    Schedule Consultation <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Work Showcase Section -->
+<section id="work" class="py-20 bg-gray-800">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-400">Our Work Showcase</h2>
+            <div class="w-24 h-1 bg-blue-400 mx-auto mb-6"></div>
+            <p class="text-xl max-w-3xl mx-auto text-gray-300">
+                Examples of our premium digital solutions that have helped clients achieve their goals
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Project 1 -->
+            <div class="work-item relative rounded-xl overflow-hidden h-80">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Account Recovery Project" class="w-full h-full object-cover">
+                <div class="work-overlay absolute inset-0 p-6 flex flex-col justify-end">
+                    <h3 class="text-2xl font-bold text-white mb-2">Social Media Recovery</h3>
+                    <p class="text-gray-200 mb-4">Recovered 560+ Facebook accounts with 98% success rate</p>
+                    <a href="#" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        View Case Study <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="work-item relative rounded-xl overflow-hidden h-80">
+                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d" alt="Video Editing Project" class="w-full h-full object-cover">
+                <div class="work-overlay absolute inset-0 p-6 flex flex-col justify-end">
+                    <h3 class="text-2xl font-bold text-white mb-2">Product Video Editing</h3>
+                    <p class="text-gray-200 mb-4">Created high-conversion product videos for e-commerce brand</p>
+                    <a href="#" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        View Case Study <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="work-item relative rounded-xl overflow-hidden h-80">
+                <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485" alt="AI Development Project" class="w-full h-full object-cover">
+                <div class="work-overlay absolute inset-0 p-6 flex flex-col justify-end">
+                    <h3 class="text-2xl font-bold text-white mb-2">Customer Support Chatbot</h3>
+                    <p class="text-gray-200 mb-4">AI chatbot handling 85% of customer inquiries automatically</p>
+                    <a href="#" class="text-blue-400 font-bold hover:text-white transition duration-300 inline-flex items-center">
+                        View Case Study <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="#contact" class="inline-block px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-full transition duration-300 transform hover:scale-105">
+                Start Your Project
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 bg-gray-900">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-blue-400">About CH Digital Services</h2>
+                <div class="w-24 h-1 bg-blue-400 mb-6"></div>
+                <p class="text-gray-300 mb-6">
+                    Founded in 2020, CH Digital Services has grown from a small freelance operation to a premium digital solutions provider serving clients worldwide.
+                </p>
+                <p class="text-gray-300 mb-6">
+                    Our mission is to bridge the gap between technology and practical needs, whether it's recovering important accounts, enhancing visual content, or developing custom digital solutions.
+                </p>
+                <p class="text-gray-300 mb-8">
+                    What sets us apart is our commitment to personalized service, technical excellence, and measurable results for every client.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="text-blue-400 text-3xl font-bold mb-2" id="client-count">150+</div>
+                        <div class="text-gray-300">Satisfied Clients</div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <div class="text-blue-400 text-3xl font-bold mb-2" id="project-count">300+</div>
+                        <div class="text-gray-300">Projects Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+                <div class="bg-gray-800 p-8 rounded-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-400">Our Core Values</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Security & Privacy</h4>
+                                <p class="text-gray-300">We prioritize the security of your data and accounts above all else.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Innovation</h4>
+                                <p class="text-gray-300">Continuously evolving our methods to deliver cutting-edge solutions.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Client-Centric</h4>
+                                <p class="text-gray-300">Your success is our success - we're invested in your outcomes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-2 text-white">Rapid Response</h4>
+                                <p class="text-gray-300">Quick turnaround times without compromising quality.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-20 bg-gray-800">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-400">Client Testimonials</h2>
+            <div class="w-24 h-1 bg-blue-400 mx-auto mb-6"></div>
+            <p class="text-xl max-w-3xl mx-auto text-gray-300">
+                Hear what our clients say about our digital services
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="bg-gray-900 p-8 rounded-xl">
+                <div class="text-yellow-400 text-xl mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-300 mb-6">
+                    "CH Digital Services recovered my business Instagram account in just 24 hours after I had been trying for weeks. Their expertise is unmatched!"
+                </p>
+                <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J." class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-bold text-white">Sarah J.</h4>
+                        <p class="text-gray-400">Small Business Owner</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div class="bg-gray-900 p-8 rounded-xl">
+                <div class="text-yellow-400 text-xl mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-300 mb-6">
+                    "The presentation they created for my MBA program was so professional it helped me secure top marks. Will definitely use them again!"
+                </p>
+                <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T." class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-bold text-white">Michael T.</h4>
+                        <p class="text-gray-400">MBA Student</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 3 -->
+            <div class="bg-gray-900 p-8 rounded-xl">
+                <div class="text-yellow-400 text-xl mb-4">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-gray-300 mb-6">
+                    "Their AI development team built a custom chatbot that now handles 80% of our customer service inquiries. Game changer for our business."
+                </p>
+                <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya K." class="w-12 h-12 rounded-full mr-4">
+                    <div>
+                        <h4 class="font-bold text-white">Priya K.</h4>
+                        <p class="text-gray-400">E-commerce Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-gray-900">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-400">Get In Touch</h2>
+            <div class="w-24 h-1 bg-blue-400 mx-auto mb-6"></div>
+            <p class="text-xl max-w-3xl mx-auto text-gray-300">
+                Ready to discuss your project? Contact us today for a free consultation.
+            </p>
+        </div>
+        
+        <div class="flex flex-col lg:flex-row gap-12">
+            <div class="lg:w-1/2">
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-gray-300 mb-2">Full Name*</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-blue-400" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-300 mb-2">Email*</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-blue-400" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="service" class="block text-gray-300 mb-2">Service Needed*</label>
+                        <select id="service" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-blue-400" required>
+                            <option value="">Select a Service</option>
+                            <option value="account-recovery">Account Recovery</option>
+                            <option value="video-editing">Video & Photo Editing</option>
+                            <option value="ai-development">AI Development</option>
+                            <option value="website-development">Website Development</option>
+                            <option value="presentation-support">Presentation Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-gray-300 mb-2">Project Details*</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-blue-400" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg transition duration-300">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <div class="lg:w-1/2">
+                <div class="bg-gray-800 p-8 rounded-xl h-full">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-400">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1 text-white">Location</h4>
+                                <p class="text-gray-300">Digital Headquarters<br>Available Worldwide</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1 text-white">Email</h4>
+                                <p class="text-gray-300">chdigitalservicesofficial@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1 text-white">WhatsApp</h4>
+                                <p class="text-gray-300">+639162134864</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="text-blue-400 text-2xl mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1 text-white">Hours</h4>
+                                <p class="text-gray-300">Monday - Friday: 9AM - 10PM<br>Saturday: 10AM - 9PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4 text-blue-400">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-300 hover:text-blue-400 transition duration-300 text-2xl"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/ChReclaimXPH" class="text-gray-300 hover:text-blue-400 transition duration-300 text-2xl"><i class="fab fa-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AI Chatbot Widget -->
+<div class="chatbot-container fixed bottom-8 right-8 z-50">
+    <div class="chatbot-toggle bg-blue-500 w-16 h-16 rounded-full flex items-center justify-center cursor-pointer glow-box hover:shadow-lg hover:bg-blue-600 transition duration-300" id="chatbotToggle">
+        <div class="chatbot-pulse absolute inset-0 bg-blue-500 rounded-full opacity-0"></div>
+        <i class="fas fa-robot text-2xl text-white"></i>
+    </div>
+    
+    <div class="chatbot-window absolute bottom-24 right-0 w-80 bg-gray-800 rounded-lg shadow-xl overflow-hidden hidden" id="chatbotWindow">
+        <div class="chatbot-header bg-gray-900 p-4 border-b border-gray-700 flex justify-between items-center">
+            <h3 class="text-white font-bold">CH Digital Assistant</h3>
+            <button class="text-gray-300 hover:text-white" id="closeChatbot">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages h-80 overflow-y-auto p-4 space-y-4" id="chatbotMessages">
+            <div class="chatbot-message chatbot-response">
+                <div class="bg-gray-700 text-white rounded-lg p-3 inline-block max-w-xs">
+                    <p>Hello! I'm the CH Digital Assistant. How can I help you today?</p>
+                </div>
+                <div class="text-xs text-gray-400 mt-1">Just now</div>
+            </div>
+        </div>
+        
+        <div class="chatbot-input border-t border-gray-700 p-4">
+            <div class="flex items-center">
+                <input type="text" placeholder="Type your message..." class="flex-1 bg-gray-700 rounded-l-lg text-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-r-lg transition duration-300">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-2">
+                <button class="quick-reply bg-gray-700 hover:bg-gray-600 text-xs text-white px-2 py-1 rounded transition duration-300">Account Recovery</button>
+                <button class="quick-reply bg-gray-700 hover:bg-gray-600 text-xs text-white px-2 py-1 rounded transition duration-300">Editing Services</button>
+                <button class="quick-reply bg-gray-700 hover:bg-gray-600 text-xs text-white px-2 py-1 rounded transition duration-300">Website Help</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 py-12 border-t border-gray-800">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h3 class="text-2xl font-bold text-blue-400 mb-4">CH <span class="text-white">Digital</span></h3>
+                <p class="text-gray-300 mb-4">Premium digital services for students, professionals, and businesses.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-white mb-4">Services</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Account Recovery</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Video & Photo Editing</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">AI Development</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Website Development</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Presentation Support</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-white mb-4">Company</h4>
+                <ul class="space-y-2">
+                    <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                    <li><a href="#work" class="text-gray-400 hover:text-white transition duration-300">Our Work</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Careers</a></li>
+                    <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Blog</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-white transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-white mb-4">Newsletter</h4>
+                <p class="text-gray-300 mb-4">Subscribe for digital tips and exclusive offers.</p>
+                <form class="flex">
+                    <input type="email" placeholder="Your Email" class="px-4 py-2 bg-gray-800 text-white rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-r-lg transition duration-300">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 CH Digital Services. All rights reserved.</p>
+            <div class="flex justify-center space-x-4 mt-2">
+                <a href="#" class="hover:text-white transition duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button class="fixed bottom-20 right-8 z-40 w-12 h-12 bg-blue-500 hover:bg-blue-600 text-white rounded-full shadow-lg transition duration-300 opacity-0 invisible flex items-center justify-center" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+    // Preloader
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            document.getElementById('preloader').style.opacity = '0';
+            setTimeout(function() {
+                document.getElementById('preloader').style.display = 'none';
+            }, 500);
+        }, 1500);
+        
+        // Initialize typewriter effect
+        initTypewriter();
+        
+        // Counter animation
+        animateCounters();
+    });
+
+    // Typewriter Effect
+    function initTypewriter() {
+        const services = ["Solutions", "Services", "Support", "Success"];
+        let currentService = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function type() {
+            const element = document.getElementById('typewriter');
+            const currentText = services[currentService].substring(0, charIndex);
+            
+            element.textContent = currentText;
+            
+            if (!isDeleting && charIndex < services[currentService].length) {
+                charIndex++;
+                setTimeout(type, 100);
+            } else if (isDeleting && charIndex > 0) {
+                charIndex--;
+                setTimeout(type, 50);
+            } else {
+                isDeleting = !isDeleting;
+                if (!isDeleting) {
+                    currentService = (currentService + 1) % services.length;
+                }
+                setTimeout(type, 500);
+            }
+        }
+        
+        type();
+    }
+
+    // Counter Animation
+    function animateCounters() {
+        const clientCounter = document.getElementById('client-count');
+        const projectCounter = document.getElementById('project-count');
+        
+        function animateCounter(element, target, duration = 2000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    element.textContent = target + '+';
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 16);
+        }
+        
+        animateCounter(clientCounter, 150);
+        animateCounter(projectCounter, 300);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Smooth Scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    });
+
+    // Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            backToTop.classList.remove('opacity-0', 'invisible');
+            backToTop.classList.add('opacity-100', 'visible');
+        } else {
+            backToTop.classList.add('opacity-0', 'invisible');
+            backToTop.classList.remove('opacity-100', 'visible');
+        }
+    });
+    
+    backToTop.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Chatbot Toggle
+    const chatbotToggle = document.getElementById('chatbotToggle');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const closeChatbot = document.getElementById('closeChatbot');
+    
+    chatbotToggle.addEventListener('click', function() {
+        chatbotWindow.classList.toggle('hidden');
+    });
+    
+    closeChatbot.addEventListener('click', function() {
+        chatbotWindow.classList.add('hidden');
+    });
+
+    // Chatbot Interaction
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    const quickReplies = document.querySelectorAll('.quick-reply');
+    
+    quickReplies.forEach(reply => {
+        reply.addEventListener('click', function() {
+            const message = this.textContent;
+            addUserMessage(message);
+            setTimeout(() => {
+                generateBotResponse(message);
+            }, 800);
+        });
+    });
+
+    function addUserMessage(message) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'chatbot-message chatbot-user flex justify-end mb-4';
+        messageDiv.innerHTML = `
+            <div>
+                <div class="bg-blue-500 text-white rounded-lg p-3 inline-block max-w-xs">
+                    <p>${message}</p>
+                </div>
+                <div class="text-xs text-gray-400 mt-1 text-right">Just now</div>
+            </div>
+        `;
+        chatbotMessages.appendChild(messageDiv);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function generateBotResponse(userMessage) {
+        const responses = {
+            'Account Recovery': "We can help recover Facebook and Instagram accounts with a 95% success rate then contact our admin: https://www.facebook.com/ChReclaimXPH",
+            'Facebook account recovery': "contact our admin: https://www.facebook.com/ChReclaimXPH & fb name: Charles Amper",
+            'Editing Services': "Our professional editors specialize in video, photo, and presentation editing. Which type of editing do you need help with?",
+            'Website Help': "We offer full website development services from design to deployment. Are you looking for a new website or improvements to an existing one?",
+            'default': "I can help with account recovery, editing services, AI development, website creation, and presentation support. Which service are you interested in?"
+        };
+        
+        const response = responses[userMessage] || responses['default'];
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'chatbot-message chatbot-response mb-4';
+        messageDiv.innerHTML = `
+            <div>
+                <div class="bg-gray-700 text-white rounded-lg p-3 inline-block max-w-xs">
+                    <p>${response}</p>
+                </div>
+                <div class="text-xs text-gray-400 mt-1">Just now</div>
+            </div>
+        `;
+        chatbotMessages.appendChild(messageDiv);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    // Form Submission
+    const contactForm = document.getElementById('contactForm');
+    
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Here you would typically send the form data to your server
+        alert('Thank you for your message! We will get back to you shortly.');
+        this.reset();
+    });
+</script>
+    </script>
+</body>
+</html>
